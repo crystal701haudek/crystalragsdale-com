@@ -24,7 +24,7 @@ const subjects = new Set([
 ]);
 
 export type FormResult =
-  | { ok: true; message: string; unsubscribePath?: string }
+  | { ok: true; message: string }
   | { ok: false; status: number; message: string };
 
 function text(value: unknown, max: number): string {
@@ -119,14 +119,6 @@ async function notify(kind: string, payload: Record<string, unknown>, id: number
   if (sent) await sql("update submissions set emailed = true where id = $1", [id]);
 }
 
-async function currentUnsubscribeToken(email: string): Promise<string | null> {
-  const rows = await sql<{ unsubscribe_token: string }>(
-    "select unsubscribe_token from subscribers where email = $1 and unsubscribed_at is null",
-    [email],
-  );
-  return rows[0]?.unsubscribe_token ?? null;
-}
-
 export async function unsubscribeByEmail(email: string): Promise<void> {
   await sql(
     "update subscribers set unsubscribed_at = now() where email = $1 and unsubscribed_at is null",
@@ -195,37 +187,26 @@ export async function handleForm(request: Request, body: Record<string, unknown>
     if (!name || !validEmail(email)) {
       return { ok: false, status: 400, message: "Please add your name and a valid email." };
     }
+    const existing = await sql<{ id: string }>("select id::text as id from subscribers where email = $1", [email]);
+    if (existing[0]?.id) {
+      return { ok: true, message: "Thank you for joining the email list." };
+    }
     const token = randomBytes(24).toString("hex");
-    await sql(
-      `insert into subscribers (name, email, unsubscribe_token)
-       values ($1, $2, $3)
-       on conflict (email) do update
-         set name = excluded.name,
-             unsubscribed_at = null,
-             unsubscribe_token = case
-               when subscribers.unsubscribed_at is null then subscribers.unsubscribe_token
-               else excluded.unsubscribe_token
-             end`,
-      [name, email, token],
+    await sql("insert into subscribers (name, email, unsubscribe_token) values ($1, $2, $3)", [name, email, token]);
+    const saved = await sql<{ id: string }>(
+      "select id::text as id from subscribers where email = $1 and unsubscribed_at is null",
+      [email],
     );
-    const saved = await sql<{ id: string }>("select id::text as id from subscribers where email = $1 and unsubscribed_at is null", [email]);
     if (!saved[0]?.id) throw new Error("Signup was not stored");
     const payload = { name, email };
     const id = await store("signup", payload, hash);
     await notify("email signup", payload, id).catch(() => undefined);
-    const savedToken = await currentUnsubscribeToken(email);
-    if (savedToken) {
-      await sendEmail(
-        email,
-        "You are on Crystal Ragsdale-Haudek's email list",
-        `Thank you for joining the email list.\n\nTo unsubscribe, open this link:\n${siteOrigin()}/unsubscribe?token=${savedToken}\n`,
-      ).catch(() => undefined);
-    }
-    return {
-      ok: true,
-      message: "Thank you for joining the email list.",
-      unsubscribePath: savedToken ? `/unsubscribe?token=${savedToken}` : undefined,
-    };
+    await sendEmail(
+      email,
+      "You are on Crystal Ragsdale-Haudek's email list",
+      `Thank you for joining the email list.\n\nTo unsubscribe, open this link:\n${siteOrigin()}/unsubscribe?token=${token}\n`,
+    ).catch(() => undefined);
+    return { ok: true, message: "Thank you for joining the email list." };
   }
 
   return { ok: false, status: 400, message: "Your message could not be saved. Please try again." };

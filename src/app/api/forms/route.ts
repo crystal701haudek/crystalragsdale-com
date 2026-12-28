@@ -12,7 +12,6 @@ export async function POST(request: Request) {
     return Response.json({
       ok: true,
       message: result.message,
-      unsubscribePath: result.unsubscribePath,
     });
   } catch {
     return Response.json(

@@ -5,7 +5,6 @@ import { FormEvent, useState } from "react";
 export function SignupForm({ id }: { id?: string }) {
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "err">("idle");
   const [message, setMessage] = useState("");
-  const [unsubscribePath, setUnsubscribePath] = useState("");
   const [startedAt] = useState(() => Date.now());
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -14,7 +13,6 @@ export function SignupForm({ id }: { id?: string }) {
     const data = new FormData(form);
     setStatus("sending");
     setMessage("");
-    setUnsubscribePath("");
     try {
       const response = await fetch("/api/forms", {
         method: "POST",
@@ -27,20 +25,14 @@ export function SignupForm({ id }: { id?: string }) {
           startedAt,
         }),
       });
-      const result = (await response.json()) as { ok?: boolean; message?: string; unsubscribePath?: string };
+      const result = (await response.json()) as { ok?: boolean; message?: string };
       if (!response.ok || !result.ok) {
         setStatus("err");
         setMessage(result.message || "Your signup could not be saved. Please try again.");
         return;
       }
       setStatus("ok");
-      const thanks = result.message || "Thank you for joining the email list.";
-      setMessage(
-        result.unsubscribePath
-          ? `${thanks} You can unsubscribe at any time from the link saved with this signup.`
-          : thanks,
-      );
-      if (result.unsubscribePath) setUnsubscribePath(result.unsubscribePath);
+      setMessage(result.message || "Thank you for joining the email list.");
       form.reset();
     } catch {
       setStatus("err");
@@ -69,8 +61,7 @@ export function SignupForm({ id }: { id?: string }) {
       </button>
       {message ? (
         <p className={`form-status ${status === "ok" ? "ok" : "err"}`} role="status">
-          {message}{" "}
-          {status === "ok" && unsubscribePath ? <a href={unsubscribePath}>Unsubscribe</a> : null}
+          {message}
         </p>
       ) : null}
     </form>
