@@ -50,6 +50,12 @@ export default function CommunityPage() {
             <div>
               <h2>Community</h2>
               <p>I care deeply about the people and communities of Magnolia and the greater Houston area.</p>
+              <PhotoSlot
+                photo={siteConfig.photos.civicEngagement}
+                className="civic-photo"
+                imgClassName="object-cover object-top"
+              />
+              <div className="note civic-caption">Civic engagement and showing up for our community.</div>
             </div>
           </div>
           <div className="pillar">

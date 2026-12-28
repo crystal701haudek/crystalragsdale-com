@@ -11,6 +11,7 @@ Edit `src/lib/site-config.ts`. Set a photo `src` to a file placed in `public/ass
 | `homeCommunity` | Home, Community & Service row | `/assets/community-modern-luxury.jpg` |
 | `communityBanner` | Community & Service banner | `/assets/community-modern-luxury.jpg` |
 | `teaching` | Community & Service, Education | `/assets/crystal-mcallen-high-school.jpg` |
+| `civicEngagement` | Community & Service, Community | `/assets/community-i-voted.jpg` |
 | `rodeo` | Community & Service, Volunteerism | `/assets/crystal-rodeo-hats.jpg` |
 | `trainingTeam` | Confident Communication | `/assets/crystal-green-portrait.jpg` |
 | `hometownClosing` | Business Ventures, Choosing Texas | `/assets/real-estate-hometown-title-closing.jpg` |

@@ -86,6 +86,11 @@ export const siteConfig = {
       alt: "Crystal at McAllen High School",
       position: "50% 18%",
     },
+    civicEngagement: {
+      src: "/assets/community-i-voted.jpg",
+      alt: "Crystal showing an I Voted sticker in the community",
+      position: "50% 0%",
+    },
     rodeo: {
       src: "/assets/crystal-rodeo-hats.jpg",
       alt: "Crystal at the rodeo",
