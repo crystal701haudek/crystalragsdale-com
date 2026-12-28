@@ -1,6 +1,6 @@
 # crystalragsdale.com
 
-Production site for Crystal Ragsdale-Haudek. Publishing is held until final checks are confirmed.
+Production site for Crystal Ragsdale-Haudek.
 
 ## Fill photos later
 
@@ -30,9 +30,9 @@ The footer copyright year updates automatically from the current date.
 
 ## Forms
 
-Booking, contact, and email signup submissions are stored in the site database. A success message appears only after the submission is stored. If `RESEND_API_KEY` is set, the site also emails Crystal at Crystal@communicatewithcrystal.com.
+Booking, contact, and email signup submissions are stored in the site database. A success message appears only after the submission is stored. Crystal reviews them at `/inbox`. The inbox password is `INBOX_PASSWORD`.
 
-Crystal can review stored messages at `/inbox` after `INBOX_PASSWORD` is set. That page is not linked from the public site.
+If `RESEND_API_KEY` is set, the site also emails each inquiry to Crystal@communicatewithcrystal.com and sends the subscriber an unsubscribe link. Subscribers can also unsubscribe at `/unsubscribe` with the email they used.
 
 ## Local run
 

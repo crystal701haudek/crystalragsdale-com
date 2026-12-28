@@ -264,6 +264,9 @@ export default function BooksPage() {
             <h3 style={{ fontSize: 28, marginBottom: 8 }}>Stay connected</h3>
             <p style={{ marginBottom: 14 }}>Get new blog posts and news delivered to your inbox.</p>
             <SignupForm id="blog-signup" />
+            <p style={{ fontSize: 15, color: "var(--muted)", marginTop: 10 }}>
+              You can <a href="/unsubscribe">unsubscribe</a> at any time.
+            </p>
           </div>
         </div>
       </section>

@@ -9,7 +9,11 @@ export async function POST(request: Request) {
     if (!result.ok) {
       return Response.json({ ok: false, message: result.message }, { status: result.status });
     }
-    return Response.json({ ok: true, message: result.message });
+    return Response.json({
+      ok: true,
+      message: result.message,
+      unsubscribePath: result.unsubscribePath,
+    });
   } catch {
     return Response.json(
       { ok: false, message: "Your message could not be saved. Please try again." },

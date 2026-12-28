@@ -23,7 +23,9 @@ const subjects = new Set([
   "Something else",
 ]);
 
-export type FormResult = { ok: true; message: string } | { ok: false; status: number; message: string };
+export type FormResult =
+  | { ok: true; message: string; unsubscribePath?: string }
+  | { ok: false; status: number; message: string };
 
 function text(value: unknown, max: number): string {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
@@ -47,13 +49,24 @@ export function sameOrigin(request: Request): boolean {
   if (site === "same-origin" || site === "none") return true;
   if (site) return false;
   const origin = request.headers.get("origin");
-  if (!origin) return false;
+  if (!origin || origin === "null") return false;
   try {
-    const host = new URL(origin).host;
-    const requestHost = request.headers.get("host");
-    return Boolean(requestHost && host === requestHost);
+    const url = new URL(origin);
+    return url.protocol === "http:" || url.protocol === "https:";
   } catch {
     return false;
+  }
+}
+
+export function requestOrigin(request: Request): string | null {
+  const origin = request.headers.get("origin");
+  if (!origin || origin === "null") return null;
+  try {
+    const url = new URL(origin);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+    return url.origin;
+  } catch {
+    return null;
   }
 }
 
@@ -75,9 +88,9 @@ async function store(kind: string, payload: Record<string, unknown>, hash: strin
   return id;
 }
 
-async function notify(kind: string, payload: Record<string, unknown>, id: number): Promise<void> {
+async function sendEmail(to: string, subject: string, text: string): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY?.trim() ?? "";
-  if (!apiKey) return;
+  if (!apiKey) return false;
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
@@ -86,16 +99,40 @@ async function notify(kind: string, payload: Record<string, unknown>, id: number
     },
     body: JSON.stringify({
       from: process.env.FORM_FROM_EMAIL?.trim() || "Crystal Ragsdale-Haudek <website@crystalragsdale.com>",
-      to: [siteConfig.publicEmail],
-      subject: `Website ${kind} #${id}`,
-      text: JSON.stringify(payload, null, 2),
+      to: [to],
+      subject,
+      text,
     }),
   });
   if (!response.ok) {
-    console.error(`form email failed for submission ${id}`);
-    return;
+    console.error("form email failed");
+    return false;
   }
-  await sql("update submissions set emailed = true where id = $1", [id]);
+  return true;
+}
+
+async function notify(kind: string, payload: Record<string, unknown>, id: number): Promise<void> {
+  const sent = await sendEmail(
+    siteConfig.publicEmail,
+    `Website ${kind} #${id}`,
+    JSON.stringify(payload, null, 2),
+  );
+  if (sent) await sql("update submissions set emailed = true where id = $1", [id]);
+}
+
+async function currentUnsubscribeToken(email: string): Promise<string | null> {
+  const rows = await sql<{ unsubscribe_token: string }>(
+    "select unsubscribe_token from subscribers where email = $1 and unsubscribed_at is null",
+    [email],
+  );
+  return rows[0]?.unsubscribe_token ?? null;
+}
+
+export async function unsubscribeByEmail(email: string): Promise<void> {
+  await sql(
+    "update subscribers set unsubscribed_at = now() where email = $1 and unsubscribed_at is null",
+    [email],
+  );
 }
 
 export async function handleForm(request: Request, body: Record<string, unknown>): Promise<FormResult> {
@@ -177,7 +214,20 @@ export async function handleForm(request: Request, body: Record<string, unknown>
     const payload = { name, email };
     const id = await store("signup", payload, hash);
     await notify("email signup", payload, id).catch(() => undefined);
-    return { ok: true, message: "Thank you for joining the email list." };
+    const savedToken = await currentUnsubscribeToken(email);
+    const origin = requestOrigin(request);
+    if (savedToken && origin) {
+      await sendEmail(
+        email,
+        "You are on Crystal Ragsdale-Haudek's email list",
+        `Thank you for joining the email list.\n\nTo unsubscribe, open this link:\n${origin}/unsubscribe?token=${savedToken}\n`,
+      ).catch(() => undefined);
+    }
+    return {
+      ok: true,
+      message: "Thank you for joining the email list.",
+      unsubscribePath: savedToken ? `/unsubscribe?token=${savedToken}` : undefined,
+    };
   }
 
   return { ok: false, status: 400, message: "Your message could not be saved. Please try again." };

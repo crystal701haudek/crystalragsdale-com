@@ -108,7 +108,7 @@ export default async function ConnectPage({
               <SignupForm id="connect-signup" />
             </div>
             <p style={{ fontSize: 15, color: "var(--muted)", marginTop: 10 }}>
-              We respect your privacy. You can unsubscribe at any time.
+              We respect your privacy. You can <a href="/unsubscribe">unsubscribe</a> at any time.
             </p>
           </div>
         </div>
