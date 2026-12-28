@@ -68,7 +68,12 @@ export default function ConfidentPage() {
               Ask About Sales Training
             </Link>
           </div>
-          <PhotoSlot photo={siteConfig.photos.trainingTeam} tall />
+          <div>
+            <PhotoSlot photo={siteConfig.photos.trainingTeam} tall />
+            <div className="note">
+              Confident communication and sales training can be an open door to opportunity for your team or students.
+            </div>
+          </div>
         </div>
       </section>
 
