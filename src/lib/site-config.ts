@@ -96,17 +96,25 @@ export const siteConfig = {
       alt: "Crystal Ragsdale-Haudek",
       position: "50% 12%",
     },
-    /**
-     * Speaking photo on Books & Inspiration.
-     * The denim portrait stays until a speaking photograph replaces it.
-     */
+    /** Speaking and reading photo on Books & Inspiration. */
     speaking: {
-      src: "/assets/crystal-denim.jpg",
-      alt: "Crystal Ragsdale-Haudek",
+      src: "/assets/crystal-mcallen-library-reading.jpg",
+      alt: "Crystal presenting Nati and the Butterfly at McAllen High School",
+      position: "50% 28%",
     },
     homeSpeaking: {
       src: "/assets/crystal-denim.jpg",
       alt: "Crystal Ragsdale-Haudek",
+    },
+    familyPainting: {
+      src: "/assets/family-handprints-painting.jpg",
+      alt: "Crystal and family painting together around the table",
+      position: "50% 18%",
+    },
+    mcallenSigning: {
+      src: "/assets/crystal-mcallen-book-signing.jpg",
+      alt: "Crystal signing copies of Nati and the Butterfly at McAllen High School",
+      position: "50% 16%",
     },
     couple: {
       src: "/assets/couple-outdoor-bench.jpg",
@@ -125,6 +133,7 @@ export const siteConfig = {
     pastEvent: {
       src: "/assets/crystal-library-book-signing.jpg",
       alt: "Crystal at a past book signing at a library",
+      position: "50% 12%",
     },
   } satisfies Record<string, PhotoSlot>,
 

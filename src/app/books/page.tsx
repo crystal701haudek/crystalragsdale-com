@@ -156,12 +156,30 @@ export default function BooksPage() {
         </div>
       </section>
 
+      <section>
+        <div className="wrap">
+          <div className="part">Past events</div>
+          <div className="signing-pair">
+            <img
+              src={siteConfig.photos.pastEvent.src ?? ""}
+              alt={siteConfig.photos.pastEvent.alt}
+              style={{ objectPosition: siteConfig.photos.pastEvent.position ?? "50% 12%" }}
+            />
+            <img
+              src={siteConfig.photos.mcallenSigning.src ?? ""}
+              alt={siteConfig.photos.mcallenSigning.alt}
+              style={{ objectPosition: siteConfig.photos.mcallenSigning.position }}
+            />
+          </div>
+        </div>
+      </section>
+
       <section className="tint-blush" id="speaking">
         <div className="wrap">
           <div className="part">Motivational Speaking &amp; Leadership</div>
           <div className="feature" style={{ borderTop: "none", paddingTop: 0 }}>
             <div className="media">
-              <PhotoSlot photo={siteConfig.photos.speaking} />
+              <PhotoSlot photo={siteConfig.photos.speaking} className="speaking-photo" />
             </div>
             <div className="prose">
               <h2>Your next chapter is yours to write.</h2>

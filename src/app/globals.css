@@ -92,6 +92,10 @@ footer .social{display:flex;gap:14px;flex-wrap:wrap}
 .quote cite{display:block;font-family:'Source Sans 3',sans-serif;font-style:normal;font-size:16px;color:var(--muted);margin-top:8px}
 .aboutgrid{display:grid;grid-template-columns:.95fr 1.05fr;gap:64px;align-items:start}
 .fam{width:100%;border-radius:16px;display:block;box-shadow:0 14px 30px rgba(43,40,48,.16)}
+.fam.cover{aspect-ratio:3/4;object-fit:cover;object-position:50% 18%}
+.signing-pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:8px;align-items:start}
+.signing-pair img{width:100%;aspect-ratio:3/4;height:auto;object-fit:cover;object-position:50% 16%;display:block;border-radius:16px;background:#fff;box-shadow:0 14px 30px rgba(43,40,48,.12)}
+.past-event-photo{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 12%;border-radius:12px;display:block}
 .subnav{background:#fff;border-bottom:1px solid var(--line);padding:14px 0}
 .subnav .wrap{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .subnav a{border:1.5px solid var(--berry);color:var(--berry);border-radius:999px;padding:7px 18px;font-weight:700;font-size:16px;text-decoration:none}
@@ -141,6 +145,8 @@ footer .social{display:flex;gap:14px;flex-wrap:wrap}
 .feature h3,.feature h2{font-size:32px}
 .media{display:flex;align-items:center;justify-content:center}
 .media img.portrait,.media .photo-slot img{width:auto;max-width:100%;max-height:520px;border-radius:16px;box-shadow:0 14px 30px rgba(43,40,48,.16);display:block}
+.speaking-photo{width:100%}
+.media .speaking-photo img{width:100%;max-width:100%;max-height:none;aspect-ratio:3/4;object-fit:cover}
 .topics{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:10px}
 .topic{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px}
 .topic h4{font-family:'Playfair Display',serif;color:var(--plum);font-size:22px;margin-bottom:8px}
@@ -230,6 +236,7 @@ footer .social{display:flex;gap:14px;flex-wrap:wrap}
   .fullphoto.banner .photo-slot img{height:280px;object-position:50% 34%}
   .closing-pair{grid-template-columns:1fr;gap:18px}
   .closing-pair img{max-height:none}
+  .signing-pair{grid-template-columns:1fr;gap:18px}
   footer .sig{font-size:22px;text-align:left}
   footer .frow{flex-direction:column;align-items:flex-start}
   .about-hero h1{font-size:38px !important}

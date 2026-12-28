@@ -15,7 +15,10 @@ Edit `src/lib/site-config.ts`. Set a photo `src` to a file placed in `public/ass
 | `trainingTeam` | Confident Communication | `/assets/crystal-green-portrait.jpg` |
 | `fidelityClosing` | Business Ventures, Choosing Texas | `/assets/real-estate-fidelity-closing.jpg` |
 | `stewartClosing` | Business Ventures, Choosing Texas | `/assets/real-estate-stewart-closing.jpg` |
-| `speaking` | Books & Inspiration | Crystal speaking. The denim portrait stays until this is replaced. |
+| `speaking` | Books & Inspiration | `/assets/crystal-mcallen-library-reading.jpg` |
+| `homeSpeaking` | Home speaking row | `/assets/crystal-denim.jpg` |
+| `mcallenSigning` | Books & Inspiration, Past events | `/assets/crystal-mcallen-book-signing.jpg` |
+| `familyPainting` | About Crystal, family section | `/assets/family-handprints-painting.jpg` |
 
 Do not add generated or substitute photographs.
 

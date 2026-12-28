@@ -57,9 +57,9 @@ export default async function ConnectPage({
               Past events
             </div>
             <img
+              className="past-event-photo"
               src={siteConfig.photos.pastEvent.src ?? ""}
               alt={siteConfig.photos.pastEvent.alt}
-              style={{ width: "100%", borderRadius: 12, display: "block" }}
             />
             <p style={{ fontSize: 15, color: "var(--muted)", marginTop: 8 }}>
               Looking back: a past book signing at a library, April 25, 2025.

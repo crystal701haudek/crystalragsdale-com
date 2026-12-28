@@ -14,6 +14,13 @@ export default function AboutPage() {
         <div>
           <img className="fam" src={siteConfig.photos.aboutFamily.src ?? ""} alt={siteConfig.photos.aboutFamily.alt} />
           <div className="note">Crystal with her family</div>
+          <img
+            className="fam cover"
+            style={{ marginTop: 22, objectPosition: siteConfig.photos.familyPainting.position }}
+            src={siteConfig.photos.familyPainting.src ?? ""}
+            alt={siteConfig.photos.familyPainting.alt}
+          />
+          <div className="note">Crystal and family painting together around the table</div>
         </div>
         <div className="prose">
           <div className="eyebrow">About Crystal</div>
