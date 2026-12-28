@@ -20,7 +20,7 @@ export default function AboutPage() {
             src={siteConfig.photos.familyPainting.src ?? ""}
             alt={siteConfig.photos.familyPainting.alt}
           />
-          <div className="note">Crystal and family painting together around the table</div>
+          <div className="note">Crystal and family painting together with her late father, who passed from pancreatic cancer in 2020.</div>
         </div>
         <div className="prose">
           <div className="eyebrow">About Crystal</div>

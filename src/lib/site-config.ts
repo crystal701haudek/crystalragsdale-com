@@ -108,7 +108,7 @@ export const siteConfig = {
     },
     familyPainting: {
       src: "/assets/family-handprints-painting.jpg",
-      alt: "Crystal and family painting together around the table",
+      alt: "Crystal and family painting together with her late father",
       position: "50% 18%",
     },
     mcallenSigning: {
