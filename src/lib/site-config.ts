@@ -120,15 +120,9 @@ export const siteConfig = {
       src: "/assets/couple-outdoor-bench.jpg",
       alt: "Crystal and her husband outdoors on a bench",
     },
-    fidelityClosing: {
-      src: "/assets/real-estate-fidelity-closing.jpg",
-      alt: "Crystal with clients at a Fidelity National Title closing",
-      position: "50% 18%",
-    },
-    stewartClosing: {
-      src: "/assets/real-estate-stewart-closing.jpg",
-      alt: "Crystal with clients at a Stewart Title closing",
-      position: "50% 16%",
+    hometownClosing: {
+      src: "/assets/real-estate-hometown-title-closing.jpg",
+      alt: "Crystal with a homebuyer at a Hometown Title closing",
     },
     pastEvent: {
       src: "/assets/crystal-library-book-signing.jpg",

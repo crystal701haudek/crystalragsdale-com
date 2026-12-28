@@ -78,22 +78,12 @@ export default function BusinessPage() {
       </section>
       <section className="closings">
         <div className="wrap">
-          <div className="closing-pair">
-            <figure>
-              <img
-                src={siteConfig.photos.fidelityClosing.src ?? ""}
-                alt={siteConfig.photos.fidelityClosing.alt}
-                style={{ objectPosition: siteConfig.photos.fidelityClosing.position }}
-              />
-            </figure>
-            <figure>
-              <img
-                src={siteConfig.photos.stewartClosing.src ?? ""}
-                alt={siteConfig.photos.stewartClosing.alt}
-                style={{ objectPosition: siteConfig.photos.stewartClosing.position }}
-              />
-            </figure>
-          </div>
+          <figure className="closing-photo">
+            <img
+              src={siteConfig.photos.hometownClosing.src ?? ""}
+              alt={siteConfig.photos.hometownClosing.alt}
+            />
+          </figure>
         </div>
       </section>
       <section className="fullphoto">
