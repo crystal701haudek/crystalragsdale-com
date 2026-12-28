@@ -147,6 +147,11 @@ footer .social{display:flex;gap:14px;flex-wrap:wrap}
 .pillar .civic-photo img.object-cover{object-fit:cover}
 .pillar .civic-photo img.object-top{object-position:top}
 .pillar .civic-caption{max-width:560px;margin:10px 0 18px}
+.pillar .advocacy-photo{margin:8px 0 0;max-width:100%}
+.pillar .advocacy-photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center}
+.pillar .advocacy-photo img.object-cover{object-fit:cover}
+.pillar .advocacy-photo img.object-center{object-position:center}
+.pillar .advocacy-caption{max-width:100%;margin:10px 0 0}
 .feature{display:grid;grid-template-columns:1fr 1.25fr;gap:64px;align-items:center;padding:44px 0;border-top:1px solid var(--line)}
 .feature h3,.feature h2{font-size:32px}
 .media{display:flex;align-items:center;justify-content:center}

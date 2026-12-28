@@ -75,6 +75,14 @@ export default function CommunityPage() {
                 and my speaking, I hope to help young people see their own worth, embrace what makes them different, and
                 treat others with kindness.
               </p>
+              <PhotoSlot
+                photo={siteConfig.photos.advocacyPurple}
+                className="advocacy-photo"
+                imgClassName="object-cover object-center"
+              />
+              <div className="note advocacy-caption">
+                Standing together in purple in honor of my late father and pancreatic cancer awareness.
+              </div>
             </div>
           </div>
         </div>

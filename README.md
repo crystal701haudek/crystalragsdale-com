@@ -13,6 +13,7 @@ Edit `src/lib/site-config.ts`. Set a photo `src` to a file placed in `public/ass
 | `teaching` | Community & Service, Education | `/assets/crystal-mcallen-high-school.jpg` |
 | `civicEngagement` | Community & Service, Community | `/assets/community-i-voted.jpg` |
 | `rodeo` | Community & Service, Volunteerism | `/assets/crystal-rodeo-hats.jpg` |
+| `advocacyPurple` | Community & Service, Advocacy | `/assets/advocacy-purple-shirts.jpg` |
 | `trainingTeam` | Confident Communication | `/assets/crystal-green-portrait.jpg` |
 | `hometownClosing` | Business Ventures, Choosing Texas | `/assets/real-estate-hometown-title-closing.jpg` |
 | `speaking` | Books & Inspiration | `/assets/crystal-mcallen-library-reading.jpg` |

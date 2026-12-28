@@ -96,6 +96,11 @@ export const siteConfig = {
       alt: "Crystal at the rodeo",
       position: "50% 12%",
     },
+    advocacyPurple: {
+      src: "/assets/advocacy-purple-shirts.jpg",
+      alt: "Crystal and family standing together in purple pancreatic cancer awareness shirts",
+      position: "50% 50%",
+    },
     trainingTeam: {
       src: "/assets/crystal-green-portrait.jpg",
       alt: "Crystal Ragsdale-Haudek",
