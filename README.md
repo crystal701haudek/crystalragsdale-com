@@ -33,7 +33,7 @@ The footer copyright year updates automatically from the current date.
 - Choosing Texas Real Estate Group: `choosingTexasUrl`
 - Choosing Texas social profiles: `choosingTexasSocial` on the Business Ventures page only
 - More Than The Mic website button links to `moreThanTheMicUrl` while `moreThanTheMicLive` is true. More Than The Mic social links stay hidden until those pages exist.
-- Crystal's professional LinkedIn is in `socialLinks` and appears in the footer and on Connect. Personal Instagram and Facebook stay off that list until she confirms them.
+- Crystal's personal Instagram, Facebook, and LinkedIn are in `socialLinks`. They appear as icons in the footer and at the bottom of the mobile menu, and as text links on Connect.
 
 ## Forms
 

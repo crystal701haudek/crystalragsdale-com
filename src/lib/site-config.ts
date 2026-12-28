@@ -39,10 +39,12 @@ export const siteConfig = {
   moreThanTheMicLive: true,
 
   /**
-   * Crystal's confirmed professional profiles.
-   * Personal Instagram and Facebook stay off this list until she confirms them.
+   * Crystal's confirmed personal profiles.
+   * These are her personal Instagram, Facebook, and LinkedIn pages.
    */
   socialLinks: [
+    { label: "Instagram", href: "https://www.instagram.com/crystal_l_ragsdale_haudek/" },
+    { label: "Facebook", href: "https://www.facebook.com/crystal.ragsdale" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/crystal-ragsdale-haudek-720222113" },
   ] as SocialLink[],
 

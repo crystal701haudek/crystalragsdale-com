@@ -26,6 +26,11 @@ nav li{white-space:nowrap}
 nav a{text-decoration:none;color:inherit}
 nav li.active{color:var(--berry);border-bottom:2px solid var(--gold);padding-bottom:2px}
 .burger{display:none;background:none;border:0;cursor:pointer}
+.nav-social{display:none}
+.social-icons{display:flex;align-items:center;gap:10px}
+.social-icons a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;text-decoration:none;color:var(--plum);border:1px solid var(--line);background:#fff}
+.social-icons a:hover,.social-icons a:focus-visible{color:#fff;background:var(--berry);border-color:var(--berry)}
+.social-icons svg{width:18px;height:18px;display:block}
 .btn{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;line-height:1.2;border:0;cursor:pointer;font-family:inherit}
 .btn.primary{background:var(--berry);color:#fff}
 .btn.secondary{border:2px solid var(--plum);color:var(--plum);background:transparent}
@@ -64,7 +69,8 @@ footer .frow{display:flex;justify-content:space-between;align-items:center;gap:2
 footer .brand{color:#fff;white-space:normal}
 footer .brand small{color:var(--gold);white-space:normal;letter-spacing:1.6px;line-height:1.5}
 footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
-footer .social{display:flex;gap:14px;flex-wrap:wrap}
+footer .social-icons a{color:#fff;border-color:rgba(255,255,255,.28);background:transparent;text-decoration:none}
+footer .social-icons a:hover,footer .social-icons a:focus-visible{color:#fff;background:var(--berry);border-color:var(--berry)}
 .pagehero{background:linear-gradient(120deg,var(--blush),var(--ivory) 60%,var(--skypale));padding:56px 0}
 .pagehero .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
 .pagehero h1{font-size:52px}
@@ -202,6 +208,8 @@ footer .social{display:flex;gap:14px;flex-wrap:wrap}
   .brand{font-size:23px}
   nav ul{display:none;position:absolute;left:0;right:0;top:68px;background:#fff;border-bottom:1px solid var(--line);padding:12px 22px 18px;flex-direction:column;gap:12px;white-space:normal}
   nav ul.open{display:flex}
+  nav ul.open .nav-social{display:block;margin-top:6px;padding-top:14px;border-top:1px solid var(--line)}
+  nav .nav-social .social-icons{gap:12px}
   nav{position:static}
   header .wrap{position:relative}
   .burger{display:flex;flex-direction:column;gap:5px;padding:8px}

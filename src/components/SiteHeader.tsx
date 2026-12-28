@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { navItems } from "@/lib/site-config";
+import { SocialIcons } from "@/components/SocialIcons";
+import { navItems, siteConfig } from "@/lib/site-config";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -28,6 +29,9 @@ export function SiteHeader() {
                 </li>
               );
             })}
+            <li className="nav-social">
+              <SocialIcons links={siteConfig.socialLinks} />
+            </li>
           </ul>
           <button
             className="burger"
