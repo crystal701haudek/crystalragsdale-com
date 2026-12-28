@@ -116,6 +116,11 @@ export const siteConfig = {
       alt: "Crystal signing copies of Nati and the Butterfly at McAllen High School",
       position: "50% 16%",
     },
+    mcallenStaffBook: {
+      src: "/assets/crystal-mcallen-staff-book.jpg",
+      alt: "Crystal with a McAllen High School staff member holding Nati and the Butterfly",
+      position: "50% 0%",
+    },
     couple: {
       src: "/assets/couple-outdoor-bench.jpg",
       alt: "Crystal and her husband outdoors on a bench",

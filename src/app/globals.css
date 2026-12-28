@@ -93,8 +93,10 @@ footer .social{display:flex;gap:14px;flex-wrap:wrap}
 .aboutgrid{display:grid;grid-template-columns:.95fr 1.05fr;gap:64px;align-items:start}
 .fam{width:100%;border-radius:16px;display:block;box-shadow:0 14px 30px rgba(43,40,48,.16)}
 .fam.cover{aspect-ratio:3/4;object-fit:cover;object-position:50% 18%}
-.signing-pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:8px;align-items:start}
-.signing-pair img{width:100%;aspect-ratio:3/4;height:auto;object-fit:cover;object-position:50% 16%;display:block;border-radius:16px;background:#fff;box-shadow:0 14px 30px rgba(43,40,48,.12)}
+.signing-row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8px;align-items:start}
+.signing-row img{width:100%;aspect-ratio:3/4;height:auto;object-fit:cover;object-position:50% 16%;display:block;border-radius:16px;background:#fff;box-shadow:0 14px 30px rgba(43,40,48,.12)}
+.signing-row img.object-cover{object-fit:cover}
+.signing-row img.object-top{object-position:top}
 .past-event-photo{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 12%;border-radius:12px;display:block}
 .subnav{background:#fff;border-bottom:1px solid var(--line);padding:14px 0}
 .subnav .wrap{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
@@ -233,7 +235,7 @@ footer .social{display:flex;gap:14px;flex-wrap:wrap}
   .pillar p{font-size:17px}
   .photo-slot.wide.empty{min-height:220px}
   .fullphoto.banner .photo-slot img{height:280px;object-position:50% 34%}
-  .signing-pair{grid-template-columns:1fr;gap:18px}
+  .signing-row{grid-template-columns:1fr;gap:18px}
   footer .sig{font-size:22px;text-align:left}
   footer .frow{flex-direction:column;align-items:flex-start}
   .about-hero h1{font-size:38px !important}

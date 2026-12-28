@@ -159,7 +159,7 @@ export default function BooksPage() {
       <section>
         <div className="wrap">
           <div className="part">Past events</div>
-          <div className="signing-pair">
+          <div className="signing-row">
             <img
               src={siteConfig.photos.pastEvent.src ?? ""}
               alt={siteConfig.photos.pastEvent.alt}
@@ -169,6 +169,12 @@ export default function BooksPage() {
               src={siteConfig.photos.mcallenSigning.src ?? ""}
               alt={siteConfig.photos.mcallenSigning.alt}
               style={{ objectPosition: siteConfig.photos.mcallenSigning.position }}
+            />
+            <img
+              className="object-cover object-top"
+              src={siteConfig.photos.mcallenStaffBook.src ?? ""}
+              alt={siteConfig.photos.mcallenStaffBook.alt}
+              style={{ objectFit: "cover", objectPosition: "top" }}
             />
           </div>
         </div>

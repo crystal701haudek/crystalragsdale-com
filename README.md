@@ -17,6 +17,7 @@ Edit `src/lib/site-config.ts`. Set a photo `src` to a file placed in `public/ass
 | `speaking` | Books & Inspiration | `/assets/crystal-mcallen-library-reading.jpg` |
 | `homeSpeaking` | Home speaking row | `/assets/crystal-denim.jpg` |
 | `mcallenSigning` | Books & Inspiration, Past events | `/assets/crystal-mcallen-book-signing.jpg` |
+| `mcallenStaffBook` | Books & Inspiration, Past events | `/assets/crystal-mcallen-staff-book.jpg` |
 | `familyPainting` | About Crystal, family section | `/assets/family-handprints-painting.jpg` |
 
 Do not add generated or substitute photographs.
