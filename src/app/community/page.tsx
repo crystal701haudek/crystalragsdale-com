@@ -71,9 +71,10 @@ export default function CommunityPage() {
             <div>
               <h2>Advocacy</h2>
               <p>
-                I believe in kindness, confidence, acceptance and empowering young people. Through my writing, my teaching
-                and my speaking, I hope to help young people see their own worth, embrace what makes them different, and
-                treat others with kindness.
+                I believe in kindness, confidence, acceptance, and standing up for both young people and families. Through
+                my writing, my teaching, and my speaking, I want to help young people see their own worth and embrace what
+                makes them different, and to advocate for families walking through crisis, cancer, and loss so no family
+                feels alone in their hardest season.
               </p>
               <PhotoSlot
                 photo={siteConfig.photos.advocacyPurple}
