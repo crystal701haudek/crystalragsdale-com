@@ -8,11 +8,13 @@ Edit `src/lib/site-config.ts`. Set a photo `src` to a file placed in `public/ass
 
 | Config key | Where it appears | What to send |
 | --- | --- | --- |
-| `homeCommunity` | Home, Community & Service row | Wide community photo |
-| `communityBanner` | Community & Service banner | Wide community photo |
-| `teaching` | Community & Service, Education | Crystal teaching |
-| `rodeo` | Community & Service, Volunteerism | Crystal volunteering with the Houston Livestock Show and Rodeo |
-| `trainingTeam` | Confident Communication | Crystal training a team |
+| `homeCommunity` | Home, Community & Service row | `/assets/community-modern-luxury.jpg` |
+| `communityBanner` | Community & Service banner | `/assets/community-modern-luxury.jpg` |
+| `teaching` | Community & Service, Education | `/assets/crystal-mcallen-high-school.jpg` |
+| `rodeo` | Community & Service, Volunteerism | `/assets/crystal-rodeo-hats.jpg` |
+| `trainingTeam` | Confident Communication | `/assets/crystal-green-portrait.jpg` |
+| `fidelityClosing` | Business Ventures, Choosing Texas | `/assets/real-estate-fidelity-closing.jpg` |
+| `stewartClosing` | Business Ventures, Choosing Texas | `/assets/real-estate-stewart-closing.jpg` |
 | `speaking` | Books & Inspiration | Crystal speaking. The denim portrait stays until this is replaced. |
 
 Do not add generated or substitute photographs.

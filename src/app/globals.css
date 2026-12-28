@@ -124,6 +124,12 @@ footer .social{display:flex;gap:14px;flex-wrap:wrap}
 .fullphoto{padding:0}
 .fullphoto img,.fullphoto .photo-slot img{width:100%;height:auto;max-height:640px;object-fit:contain;display:block;background:var(--ivory)}
 .fullphoto .cap{text-align:center;font-size:15px;color:var(--muted);font-style:italic;padding:12px 20px 0}
+.fullphoto.banner .photo-slot{border-radius:0;border:0;box-shadow:none;background:var(--ivory)}
+.fullphoto.banner .photo-slot img{width:100%;height:540px;max-height:none;object-fit:cover;object-position:50% 36%}
+.closings{padding:28px 0 12px;background:var(--ivory)}
+.closing-pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.closing-pair figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.closing-pair img{width:100%;height:auto;max-height:640px;object-fit:contain;object-position:50% 16%;display:block;background:#fff}
 .pillars{max-width:960px}
 .pillar{display:grid;grid-template-columns:90px 1fr;gap:24px;padding:40px 0;border-top:1px solid var(--line)}
 .pillar:first-child{border-top:none;padding-top:0}
@@ -221,6 +227,9 @@ footer .social{display:flex;gap:14px;flex-wrap:wrap}
   .pillar .num{font-size:28px}
   .pillar p{font-size:17px}
   .photo-slot.wide.empty{min-height:220px}
+  .fullphoto.banner .photo-slot img{height:280px;object-position:50% 34%}
+  .closing-pair{grid-template-columns:1fr;gap:18px}
+  .closing-pair img{max-height:none}
   footer .sig{font-size:22px;text-align:left}
   footer .frow{flex-direction:column;align-items:flex-start}
   .about-hero h1{font-size:38px !important}

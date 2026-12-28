@@ -76,6 +76,26 @@ export default function BusinessPage() {
           </div>
         </div>
       </section>
+      <section className="closings">
+        <div className="wrap">
+          <div className="closing-pair">
+            <figure>
+              <img
+                src={siteConfig.photos.fidelityClosing.src ?? ""}
+                alt={siteConfig.photos.fidelityClosing.alt}
+                style={{ objectPosition: siteConfig.photos.fidelityClosing.position }}
+              />
+            </figure>
+            <figure>
+              <img
+                src={siteConfig.photos.stewartClosing.src ?? ""}
+                alt={siteConfig.photos.stewartClosing.alt}
+                style={{ objectPosition: siteConfig.photos.stewartClosing.position }}
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
       <section className="fullphoto">
         <img src={siteConfig.photos.couple.src ?? ""} alt={siteConfig.photos.couple.alt} />
         <div className="cap">Crystal and her husband, co-founders of Choosing Texas Real Estate Group</div>

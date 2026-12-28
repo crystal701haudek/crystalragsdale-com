@@ -24,7 +24,7 @@ export default function CommunityPage() {
         </div>
       </section>
 
-      <section className="fullphoto">
+      <section className="fullphoto banner">
         <PhotoSlot photo={siteConfig.photos.communityBanner} wide />
       </section>
 

@@ -13,7 +13,12 @@ export function PhotoSlot({ photo, className = "", imgClassName = "", wide = fal
   if (photo.src) {
     return (
       <div className={classes}>
-        <img src={photo.src} alt={photo.alt} className={imgClassName} />
+        <img
+          src={photo.src}
+          alt={photo.alt}
+          className={imgClassName}
+          style={photo.position ? { objectPosition: photo.position } : undefined}
+        />
       </div>
     );
   }

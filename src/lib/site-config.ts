@@ -8,6 +8,8 @@ export type PhotoSlot = {
   /** Public path under /assets, for example "/assets/crystal-teaching.jpg". */
   src: string | null;
   alt: string;
+  /** CSS object-position used when the frame crops the photo. */
+  position?: string;
 };
 
 export type SocialLink = {
@@ -69,25 +71,30 @@ export const siteConfig = {
     },
     /** Wide community photo for the Home Community & Service row. */
     homeCommunity: {
-      src: null,
-      alt: "Crystal with her community",
+      src: "/assets/community-modern-luxury.jpg",
+      alt: "Crystal with community leaders at a Houston event",
+      position: "50% 32%",
     },
     /** Wide community banner on the Community & Service page. */
     communityBanner: {
-      src: null,
-      alt: "Crystal at a community event",
+      src: "/assets/community-modern-luxury.jpg",
+      alt: "Crystal with community leaders at a Houston event",
+      position: "50% 36%",
     },
     teaching: {
-      src: null,
-      alt: "Crystal teaching",
+      src: "/assets/crystal-mcallen-high-school.jpg",
+      alt: "Crystal at McAllen High School",
+      position: "50% 18%",
     },
     rodeo: {
-      src: null,
-      alt: "Crystal volunteering with the Houston Livestock Show and Rodeo",
+      src: "/assets/crystal-rodeo-hats.jpg",
+      alt: "Crystal at the rodeo",
+      position: "50% 12%",
     },
     trainingTeam: {
-      src: null,
-      alt: "Crystal training a team",
+      src: "/assets/crystal-green-portrait.jpg",
+      alt: "Crystal Ragsdale-Haudek",
+      position: "50% 12%",
     },
     /**
      * Speaking photo on Books & Inspiration.
@@ -104,6 +111,16 @@ export const siteConfig = {
     couple: {
       src: "/assets/couple-outdoor-bench.jpg",
       alt: "Crystal and her husband outdoors on a bench",
+    },
+    fidelityClosing: {
+      src: "/assets/real-estate-fidelity-closing.jpg",
+      alt: "Crystal with clients at a Fidelity National Title closing",
+      position: "50% 18%",
+    },
+    stewartClosing: {
+      src: "/assets/real-estate-stewart-closing.jpg",
+      alt: "Crystal with clients at a Stewart Title closing",
+      position: "50% 16%",
     },
     pastEvent: {
       src: "/assets/crystal-library-book-signing.jpg",
