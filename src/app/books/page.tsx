@@ -147,7 +147,16 @@ export default function BooksPage() {
             </div>
             <img
               className="fam"
-              style={{ marginTop: 28, maxWidth: 340, marginLeft: "auto", marginRight: "auto" }}
+              style={{
+                marginTop: 28,
+                maxWidth: 340,
+                width: "100%",
+                height: "auto",
+                aspectRatio: "3 / 4",
+                objectFit: "contain",
+                marginLeft: "auto",
+                marginRight: "auto",
+              }}
               src="/assets/holding-nati-book.jpg"
               alt="A hand holding the printed book Nati and the Butterfly"
             />
