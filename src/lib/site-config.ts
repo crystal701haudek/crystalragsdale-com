@@ -29,11 +29,12 @@ export const siteConfig = {
   choosingTexasUrl: "https://www.choosingtexasrealestate.com/",
 
   /**
-   * Confirmed More Than The Mic address. The public button stays hidden until
-   * moreThanTheMicLive is set to true after the business site is confirmed live.
+   * More Than The Mic website. Crystal asked for this button to be shown now,
+   * including while morethanthemic.com is still being finished.
+   * More Than The Mic social links stay hidden until those pages exist.
    */
   moreThanTheMicUrl: "https://morethanthemic.com",
-  moreThanTheMicLive: false,
+  moreThanTheMicLive: true,
 
   /**
    * Crystal's confirmed professional profiles.
