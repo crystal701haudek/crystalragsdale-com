@@ -56,7 +56,7 @@ export default function ConfidentPage() {
               Own your product. Master the art of the sale.
             </div>
             <p>
-              I began my sales career in 1998 and moved into sales management in 2001, and I draw on that experience to
+              I began my sales career in 1998 and moved into sales management in 2001. Today, I draw on that experience to
               help professionals and sales teams own their product and master the art of the sale.
             </p>
             <p>

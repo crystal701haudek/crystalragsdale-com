@@ -62,9 +62,9 @@ export default function AboutPage() {
           </p>
           <p>
             I was born and raised in McAllen, Texas, and I fell in love with writing at an early age. I began my sales
-            career in 1998 and moved into sales management in 2001, and over more than 25 years in media, sales and
-            leadership, I have led sales teams, developed talent and built lasting relationships across television, radio
-            and digital advertising in the Rio Grande Valley, San Antonio and Houston.
+            career in 1998 and moved into sales management in 2001. Over more than 25 years in media, sales, and
+            leadership, I have led sales teams, developed talent, and built lasting relationships across television,
+            radio, and digital advertising in the Rio Grande Valley, San Antonio, and Houston.
           </p>
           <p>
             Entrepreneurship has long been part of who I am. I owned a construction company from 2003 to 2008, and that
