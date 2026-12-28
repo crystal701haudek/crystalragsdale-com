@@ -44,6 +44,18 @@ export function ipHash(ip: string): string {
   return createHash("sha256").update(ip).digest("hex");
 }
 
+const allowedOrigins = new Set([
+  `https://${siteConfig.domain}`,
+  `https://www.${siteConfig.domain}`,
+  "https://crystalragsdale.apps.grok.bot",
+  "http://localhost:3000",
+  "http://127.0.0.1:3000",
+]);
+
+export function siteOrigin(): string {
+  return `https://www.${siteConfig.domain}`;
+}
+
 export function sameOrigin(request: Request): boolean {
   const site = request.headers.get("sec-fetch-site");
   if (site === "same-origin" || site === "none") return true;
@@ -51,22 +63,9 @@ export function sameOrigin(request: Request): boolean {
   const origin = request.headers.get("origin");
   if (!origin || origin === "null") return false;
   try {
-    const url = new URL(origin);
-    return url.protocol === "http:" || url.protocol === "https:";
+    return allowedOrigins.has(new URL(origin).origin);
   } catch {
     return false;
-  }
-}
-
-export function requestOrigin(request: Request): string | null {
-  const origin = request.headers.get("origin");
-  if (!origin || origin === "null") return null;
-  try {
-    const url = new URL(origin);
-    if (url.protocol !== "http:" && url.protocol !== "https:") return null;
-    return url.origin;
-  } catch {
-    return null;
   }
 }
 
@@ -215,12 +214,11 @@ export async function handleForm(request: Request, body: Record<string, unknown>
     const id = await store("signup", payload, hash);
     await notify("email signup", payload, id).catch(() => undefined);
     const savedToken = await currentUnsubscribeToken(email);
-    const origin = requestOrigin(request);
-    if (savedToken && origin) {
+    if (savedToken) {
       await sendEmail(
         email,
         "You are on Crystal Ragsdale-Haudek's email list",
-        `Thank you for joining the email list.\n\nTo unsubscribe, open this link:\n${origin}/unsubscribe?token=${savedToken}\n`,
+        `Thank you for joining the email list.\n\nTo unsubscribe, open this link:\n${siteOrigin()}/unsubscribe?token=${savedToken}\n`,
       ).catch(() => undefined);
     }
     return {
@@ -248,4 +246,23 @@ export function passwordMatches(candidate: string): boolean {
 export function inboxCookieValue(): string {
   const expected = process.env.INBOX_PASSWORD?.trim() ?? "";
   return createHash("sha256").update(`inbox:${expected}`).digest("hex");
+}
+
+const inboxAttemptWindow = "15 minutes";
+const inboxAttemptLimit = 5;
+
+export async function inboxLoginBlocked(hash: string): Promise<boolean> {
+  const rows = await sql<{ count: string }>(
+    `select count(*)::text as count from inbox_login_attempts where ip_hash = $1 and attempted_at > now() - interval '${inboxAttemptWindow}'`,
+    [hash],
+  );
+  return Number(rows[0]?.count ?? 0) >= inboxAttemptLimit;
+}
+
+export async function recordInboxLoginFailure(hash: string): Promise<void> {
+  await sql("insert into inbox_login_attempts (ip_hash) values ($1)", [hash]);
+}
+
+export async function clearInboxLoginFailures(hash: string): Promise<void> {
+  await sql("delete from inbox_login_attempts where ip_hash = $1", [hash]);
 }
