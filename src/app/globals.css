@@ -110,6 +110,8 @@ footer .social-icons a:hover,footer .social-icons a:focus-visible{color:#fff;bac
 .part{display:inline-block;background:var(--plum);color:#fff;font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:700;border-radius:999px;padding:5px 14px;margin-bottom:14px}
 .logo-white{background:#fff;border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;padding:18px 22px}
 .logo-white img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.logo-dark{background:#120C0C;border:1px solid #120C0C;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0}
+.logo-dark img{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
 .rows{display:flex;flex-direction:column;gap:72px;margin-top:20px}
 .row{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
 .row.rev .rowmedia{order:2}
@@ -124,7 +126,7 @@ footer .social-icons a:hover,footer .social-icons a:focus-visible{color:#fff;bac
 .bizpair{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:30px;align-items:stretch}
 .bizcol{display:flex;flex-direction:column;align-items:center;text-align:center;padding:36px 34px 40px;border-top:3px solid var(--berry);background:var(--ivory)}
 .bizpair.page .bizcol{background:#fff;border:1px solid var(--line);border-top:3px solid var(--berry);border-radius:0 0 16px 16px}
-.bizcol .logo-white{width:100%;height:190px}
+.bizcol .logo-white,.bizcol .logo-dark{width:100%;height:190px}
 .bizcol h3{font-family:'Playfair Display',serif;color:var(--plum);font-size:30px;margin-top:24px}
 .bizcol .bizdesc{font-weight:700;color:var(--plum);font-size:18px;margin-top:6px}
 .bizcol .tagline{font-family:'Playfair Display',serif;font-style:italic;font-size:20px;color:var(--berry);margin-top:4px}

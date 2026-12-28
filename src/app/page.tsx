@@ -143,8 +143,8 @@ export default function HomePage() {
           </div>
           <div className="bizpair">
             <div className="bizcol">
-              <div className="logo-white">
-                <img src="/assets/more-than-the-mic-logo.png" alt="More Than The Mic logo" />
+              <div className="logo-dark">
+                <img src="/assets/more-than-the-mic-logo-dark.png" alt="More Than The Mic logo" />
               </div>
               <h3>More Than The Mic</h3>
               <p>Talent partnerships, advertising and media strategy.</p>
