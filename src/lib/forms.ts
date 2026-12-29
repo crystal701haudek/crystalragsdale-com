@@ -36,8 +36,13 @@ function validEmail(value: string): boolean {
 }
 
 export function clientIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  return forwarded || request.headers.get("x-real-ip") || "unknown";
+  const forwarded = request.headers
+    .get("x-forwarded-for")
+    ?.split(",")
+    .map((part) => part.trim())
+    .filter(Boolean);
+  const nearestHop = forwarded?.[forwarded.length - 1];
+  return nearestHop || request.headers.get("x-real-ip")?.trim() || "unknown";
 }
 
 export function ipHash(ip: string): string {
@@ -231,13 +236,20 @@ export function inboxCookieValue(): string {
 
 const inboxAttemptWindow = "15 minutes";
 const inboxAttemptLimit = 5;
+const inboxGlobalAttemptLimit = 10;
 
 export async function inboxLoginBlocked(hash: string): Promise<boolean> {
-  const rows = await sql<{ count: string }>(
-    `select count(*)::text as count from inbox_login_attempts where ip_hash = $1 and attempted_at > now() - interval '${inboxAttemptWindow}'`,
+  const rows = await sql<{ ip_count: string; total_count: string }>(
+    `select
+       count(*) filter (where ip_hash = $1)::text as ip_count,
+       count(*)::text as total_count
+     from inbox_login_attempts
+     where attempted_at > now() - interval '${inboxAttemptWindow}'`,
     [hash],
   );
-  return Number(rows[0]?.count ?? 0) >= inboxAttemptLimit;
+  const ipCount = Number(rows[0]?.ip_count ?? 0);
+  const totalCount = Number(rows[0]?.total_count ?? 0);
+  return ipCount >= inboxAttemptLimit || totalCount >= inboxGlobalAttemptLimit;
 }
 
 export async function recordInboxLoginFailure(hash: string): Promise<void> {
