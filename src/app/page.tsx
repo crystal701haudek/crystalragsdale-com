@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { PhotoSlot } from "@/components/PhotoSlot";
+import { getLatestPost } from "@/data/blog";
 import { siteConfig } from "@/lib/site-config";
 
 export default function HomePage() {
   const micUrl = siteConfig.moreThanTheMicLive ? siteConfig.moreThanTheMicUrl : null;
+  const latestPost = getLatestPost();
 
   return (
     <>
@@ -26,14 +28,6 @@ export default function HomePage() {
               connecting people, developing talent and helping others recognize their potential.
             </p>
             <p>Today, I bring that experience into the classroom, real estate, my advertising agency and my community.</p>
-            <p>
-              I am a woman of faith, a wife, a mother and an entrepreneur who believes we are never too old to learn,
-              never too experienced to grow and never too far along in life to bet on ourselves.
-            </p>
-            <p>
-              My passions may be different, but my purpose remains the same: to educate, inspire, empower and make a
-              positive impact.
-            </p>
             <div className="btns">
               <a className="btn primary" href="#work">
                 Explore My Work
@@ -177,13 +171,34 @@ export default function HomePage() {
         </div>
       </section>
 
+      {latestPost ? (
+        <section className="latest-reflection">
+          <div className="wrap latest-grid">
+            <img
+              src={latestPost.image.src}
+              alt={latestPost.image.alt}
+              style={{ objectPosition: latestPost.image.position }}
+            />
+            <div>
+              <div className="eyebrow">Latest Reflection</div>
+              <h2>{latestPost.title}</h2>
+              <div className="blog-meta">{latestPost.date}</div>
+              <p>{latestPost.excerpt[0]}</p>
+              <Link className="btn primary" href={`/reflections/${latestPost.slug}`}>
+                Read the reflection
+              </Link>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       <section className="blogband">
         <div className="wrap">
           <h2>Let’s keep growing together.</h2>
           <div className="rule" />
           <p>Personal reflections on life, business, education, faith, family and personal growth.</p>
           <div className="btns">
-            <Link className="btn light" href="/books#reflections">
+            <Link className="btn light" href="/reflections">
               Read My Reflections
             </Link>
             <Link className="btn outline-light" href="/connect#email-list">

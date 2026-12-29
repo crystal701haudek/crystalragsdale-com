@@ -6,6 +6,11 @@ export type BlogPost = {
   dateIso: string;
   excerpt: string[];
   paragraphs: string[];
+  image: {
+    src: string;
+    alt: string;
+    position: string;
+  };
 };
 
 export const blogPosts: BlogPost[] = [
@@ -19,6 +24,11 @@ export const blogPosts: BlogPost[] = [
       "About two months ago, I stepped away from the traditional 9-to-5 world I had known for nearly three decades. I started working at 16, and even when I owned a business, I always had a full-time job working for someone else. This time, I was going to do something different.",
       "I was going to bet on me.",
     ],
+    image: {
+      src: "/assets/crystal-counter-blazer.jpg",
+      alt: "Crystal Ragsdale-Haudek",
+      position: "50% 18%",
+    },
     paragraphs: [
       "About two months ago, I stepped away from the traditional 9-to-5 world I had known for nearly three decades. I started working at 16, and even when I owned a business, I always had a full-time job working for someone else. This time, I was going to do something different.",
       "I was going to bet on me.",
@@ -56,7 +66,11 @@ export const blogPosts: BlogPost[] = [
 ];
 
 export function getPublishedPosts(): BlogPost[] {
-  return blogPosts;
+  return [...blogPosts].sort((a, b) => b.dateIso.localeCompare(a.dateIso));
+}
+
+export function getLatestPost(): BlogPost | undefined {
+  return getPublishedPosts()[0];
 }
 
 export function getPostBySlug(slug: string): BlogPost | undefined {

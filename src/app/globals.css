@@ -21,7 +21,7 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .brand{font-family:'Playfair Display',serif;font-size:26px;white-space:nowrap;color:var(--plum);font-weight:700;letter-spacing:.2px;text-decoration:none}
 .brand small{display:block;font-family:'Source Sans 3',sans-serif;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--berry);font-weight:600;margin-top:-2px}
 nav{flex:none}
-nav ul{display:flex;gap:20px;list-style:none;font-size:15.5px;font-weight:600;color:var(--ink);white-space:nowrap}
+nav ul{display:flex;gap:14px;list-style:none;font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap}
 nav li{white-space:nowrap}
 nav a{text-decoration:none;color:inherit}
 nav li.active{color:var(--berry);border-bottom:2px solid var(--gold);padding-bottom:2px}
@@ -196,6 +196,18 @@ footer .social-icons a:hover,footer .social-icons a:focus-visible{color:#fff;bac
 .blog-end{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
 .blog-back{font-weight:700;color:var(--berry);text-decoration:none}
 .blog-back:hover,.blog-back:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.blog-card-image,.blog-editorial{width:100%;display:block;border-radius:16px;object-fit:cover;object-position:50% 12%;background:var(--skypale)}
+.blog-card-image{height:280px;margin-bottom:16px}
+.blog-editorial{height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;margin-top:22px}
+.blog-pullquote{margin:28px 0 0;padding:8px 0 8px 22px;border-left:4px solid var(--gold);font-family:'Playfair Display',serif;font-style:italic;font-size:26px;line-height:1.4;color:var(--plum)}
+.reflections-link{margin-top:22px}
+.reflections-link a{font-weight:700;color:var(--berry);text-decoration:none}
+.reflections-link a:hover,.reflections-link a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.latest-reflection{background:#fff}
+.latest-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
+.latest-grid img{width:100%;max-height:460px;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%;border-radius:18px;display:block}
+.latest-grid h2{font-size:36px;margin:8px 0 8px}
+.latest-grid p{margin:14px 0 22px;font-size:18px}
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .chips span{background:var(--skypale);color:var(--plum);border-radius:999px;padding:5px 14px;font-weight:600;font-size:15px}
 .form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 28px}
@@ -256,7 +268,10 @@ footer .social-icons a:hover,footer .social-icons a:focus-visible{color:#fff;bac
   .btns{flex-direction:column;align-items:stretch}
   .btn{text-align:center}
   section{padding:56px 0}
-  .section-title h2,.blogband h2,.blog-article h1,.blog-card h2{font-size:34px}
+  .section-title h2,.blogband h2,.blog-article h1,.blog-card h2,.latest-grid h2{font-size:34px}
+  .latest-grid{grid-template-columns:1fr;gap:22px}
+  .blog-editorial{max-height:none}
+  .blog-pullquote{font-size:22px}
   .blog-body p{font-size:18px}
   .blog-body p.blog-close{font-size:22px}
   .rows{gap:52px}

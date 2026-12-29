@@ -15,11 +15,19 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const post = getPostBySlug(slug);
-  if (!post) return { title: "Personal Reflections" };
-  return { title: post.title, description: post.excerpt[0] };
+  if (!post) return { title: "Reflections" };
+  return {
+    title: post.title,
+    description: post.excerpt[0],
+    openGraph: {
+      title: post.title,
+      description: post.excerpt[0],
+      images: [{ url: post.image.src, alt: post.image.alt }],
+    },
+  };
 }
 
-export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function ReflectionPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) notFound();
@@ -30,13 +38,19 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     <article className="blog-article">
       <ScrollToTop />
       <div className="wrap blog-readcol">
-        <div className="eyebrow">Personal Reflections</div>
+        <div className="eyebrow">Reflections</div>
         <h1>{post.title}</h1>
         <div className="blog-meta">
           {post.byline}
           <span aria-hidden="true"> · </span>
           <time dateTime={post.dateIso}>{post.date}</time>
         </div>
+        <img
+          className="blog-editorial"
+          src={post.image.src}
+          alt={post.image.alt}
+          style={{ objectPosition: post.image.position }}
+        />
         <div className="blog-body">
           {post.paragraphs.map((paragraph, index) => (
             <p key={`${index}-${paragraph.slice(0, 24)}`} className={index >= closingStart ? "blog-close" : undefined}>
@@ -44,12 +58,15 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             </p>
           ))}
         </div>
+        <blockquote className="blog-pullquote">
+          This year, I’m betting on me. You don’t have to bet on me. But you can count on me.
+        </blockquote>
         <div className="blog-end">
           <Link className="btn primary" href="/connect">
             Connect with Crystal
           </Link>
-          <Link className="blog-back" href="/books">
-            Books &amp; Inspiration
+          <Link className="blog-back" href="/reflections">
+            Reflections
           </Link>
         </div>
       </div>

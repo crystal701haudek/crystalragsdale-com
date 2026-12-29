@@ -57,6 +57,14 @@ export default function AboutPage() {
             My faith is my foundation. My family is my inspiration. Education, connection and service are at the heart of
             everything I do.
           </p>
+          <p>
+            I am a woman of faith, a wife, a mother and an entrepreneur who believes we are never too old to learn, never
+            too experienced to grow and never too far along in life to bet on ourselves.
+          </p>
+          <p>
+            My passions may be different, but my purpose remains the same: to educate, inspire, empower and make a
+            positive impact.
+          </p>
           <p className="closing-line" style={{ fontWeight: 700, color: "var(--plum)", fontSize: 20 }}>
             Many passions. One purpose. Making a positive impact.
           </p>

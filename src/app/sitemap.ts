@@ -11,7 +11,7 @@ const publicPaths = [
   "/community",
   "/business",
   "/connect",
-  "/blog",
+  "/reflections",
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -21,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const posts = getPublishedPosts().map((post) => ({
-    url: `${baseUrl}/blog/${post.slug}`,
+    url: `${baseUrl}/reflections/${post.slug}`,
     lastModified: new Date(`${post.dateIso}T00:00:00.000Z`),
   }));
 

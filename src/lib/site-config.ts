@@ -160,6 +160,7 @@ export const navItems = [
   { href: "/confident-communication", label: "Confident Communication" },
   { href: "/books", label: "Books & Inspiration" },
   { href: "/community", label: "Community & Service" },
+  { href: "/reflections", label: "Reflections" },
   { href: "/business", label: "Business Ventures" },
   { href: "/connect", label: "Connect" },
 ] as const;

@@ -3,21 +3,18 @@ import Link from "next/link";
 import { FamilyVideo } from "@/components/FamilyVideo";
 import { PhotoSlot } from "@/components/PhotoSlot";
 import { SignupForm } from "@/components/SignupForm";
-import { getPublishedPosts } from "@/data/blog";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = { title: "Books & Inspiration" };
 
 export default function BooksPage() {
-  const featuredPost = getPublishedPosts()[0];
-
   return (
     <>
       <div className="subnav">
         <div className="wrap">
           <a href="#books">Children’s Books</a>
           <a href="#speaking">Motivational Speaking</a>
-          <a href="#reflections">Personal Reflections</a>
+          <a href="/reflections">Personal Reflections</a>
         </div>
       </div>
 
@@ -286,27 +283,9 @@ export default function BooksPage() {
             <span>Education</span>
             <span>Faith &amp; Family</span>
           </div>
-          <div className="posts featured-post">
-            {featuredPost ? (
-              <article className="post">
-                <div className="pc">
-                  <div className="cat">{featuredPost.date}</div>
-                  <h4>
-                    <Link href={`/blog/${featuredPost.slug}`}>{featuredPost.title}</Link>
-                  </h4>
-                  <p className="blog-byline">{featuredPost.byline}</p>
-                  {featuredPost.excerpt.map((paragraph) => (
-                    <p key={paragraph} className="blog-excerpt">
-                      {paragraph}
-                    </p>
-                  ))}
-                  <Link className="blog-read" href={`/blog/${featuredPost.slug}`}>
-                    Read Full Post →
-                  </Link>
-                </div>
-              </article>
-            ) : null}
-          </div>
+          <p className="reflections-link">
+            <Link href="/reflections">Read my Reflections →</Link>
+          </p>
           <div style={{ marginTop: 28, maxWidth: 460 }}>
             <h3 style={{ fontSize: 28, marginBottom: 8 }}>Stay connected</h3>
             <p style={{ marginBottom: 14 }}>Get new blog posts and news delivered to your inbox.</p>
