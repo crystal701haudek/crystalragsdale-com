@@ -58,9 +58,6 @@ export default async function ReflectionPostPage({ params }: { params: Promise<{
             </p>
           ))}
         </div>
-        <blockquote className="blog-pullquote">
-          This year, I’m betting on me. You don’t have to bet on me. But you can count on me.
-        </blockquote>
         <div className="blog-end">
           <Link className="btn primary" href="/connect">
             Connect with Crystal
