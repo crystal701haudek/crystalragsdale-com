@@ -115,8 +115,9 @@ export const siteConfig = {
       position: "50% 28%",
     },
     homeSpeaking: {
-      src: "/assets/crystal-denim.jpg",
-      alt: "Crystal Ragsdale-Haudek",
+      src: "/assets/crystal-seated-portrait.jpg",
+      alt: "Crystal Ragsdale-Haudek, smiling, seated in a studio portrait",
+      position: "50% 12%",
     },
     familyPainting: {
       src: "/assets/family-handprints-painting.jpg",

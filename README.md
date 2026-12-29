@@ -17,7 +17,7 @@ Edit `src/lib/site-config.ts`. Set a photo `src` to a file placed in `public/ass
 | `trainingTeam` | Confident Communication | `/assets/crystal-green-portrait.jpg` |
 | `hometownClosing` | Business Ventures, Choosing Texas | `/assets/real-estate-hometown-title-closing.jpg` |
 | `speaking` | Books & Inspiration | `/assets/crystal-mcallen-library-reading.jpg` |
-| `homeSpeaking` | Home speaking row | `/assets/crystal-denim.jpg` |
+| `homeSpeaking` | Home speaking row | `/assets/crystal-seated-portrait.jpg` |
 | `mcallenSigning` | Books & Inspiration, Past events | `/assets/crystal-mcallen-book-signing.jpg` |
 | `mcallenStaffBook` | Books & Inspiration, Past events | `/assets/crystal-mcallen-staff-book.jpg` |
 | `familyPainting` | About Crystal, family section | `/assets/family-handprints-painting.jpg` |
